@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>Teaching and Research in the AI Era — Presentation</title>
+<style>
+:root{
+  --ink:#1c3147;--muted:#5c7288;--subtle:#8b9baa;--white:#fff;
+  --bg:#eef5f8;--line:#dce8ef;--blue:#448db8;--deep:#28749e;--teal:#2b9a88;
+  --lime:#78ae80;--amber:#d8a64c;--purple:#9879c1;--pink:#d17f9e;
+  --shadow:0 28px 70px rgba(36,77,106,.12),0 2px 8px rgba(36,77,106,.05);
+  --display:Georgia,'Book Antiqua',Cambria,serif;
+  --body:'Aptos','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{font-family:var(--body);color:var(--ink);background:radial-gradient(circle at 5% 4%,#d8eff1 0,transparent 28%),radial-gradient(circle at 95% 90%,#e3e5fa 0,transparent 30%),#eff5f9;overflow:hidden}
+button,select{font:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible,[contenteditable="true"]:focus-visible{outline:3px solid #77b6d7;outline-offset:3px}
+svg{display:block}.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.app{height:100dvh;display:flex;flex-direction:column;min-height:570px;position:relative;overflow:hidden}
+.app:before,.app:after{content:"";pointer-events:none;position:absolute;width:330px;height:330px;border-radius:50%;filter:blur(1px);opacity:.45;z-index:0}.app:before{top:-170px;left:-150px;background:#d4ebf6}.app:after{right:-150px;bottom:-160px;background:#e6def9}
+.topbar{height:68px;z-index:2;padding:0 clamp(18px,4vw,65px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;gap:12px;align-items:center;font-size:12px;letter-spacing:.16em;font-weight:850;color:#51778f;text-transform:uppercase;white-space:nowrap}.brandmark{width:29px;height:29px;border-radius:10px;background:linear-gradient(135deg,#80c2c4,#8fa8e6);display:grid;place-items:center;color:white}
+.brandmark .ico{width:17px;height:17px}
+.top-actions{display:flex;gap:8px;align-items:center}.toolbtn{border:1px solid #d6e4ea;background:rgba(255,255,255,.75);color:#517087;display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:750;transition:.2s ease}.toolbtn:hover{background:white;border-color:#bad6e2;transform:translateY(-1px)}.toolbtn[aria-pressed="true"]{color:#176c6a;background:#e7f7f3;border-color:#9dd6ca}.toolbtn .ico{width:17px;height:17px}
+.toolselect{height:36px;border:1px solid #d6e4ea;border-radius:10px;background:rgba(255,255,255,.75);color:#517087;padding:5px 7px;font-size:12px;max-width:160px}
+.presentation{flex:1;min-height:0;padding:0 clamp(15px,3.5vw,60px) 6px;position:relative;z-index:1}
+.stage{position:relative;width:100%;height:100%;max-width:1490px;margin:0 auto;min-height:0;border:1px solid rgba(255,255,255,.8);border-radius:25px;box-shadow:var(--shadow);overflow:hidden;background:#fff}
+.slide{display:none;position:absolute;inset:0;overflow-y:auto;padding:clamp(25px,3.5vw,52px) clamp(24px,4vw,64px);background:linear-gradient(115deg,#fff 0%,#fff 74%,#f8fbff 100%);scrollbar-color:#bad3de transparent}
+.slide.active{display:block;animation:slideReveal .35s ease-out both}.slide:before{content:"";position:absolute;right:-100px;top:-150px;width:350px;height:350px;border:1px solid rgba(90,164,188,.14);border-radius:50%;pointer-events:none}.slide:after{content:"";position:absolute;right:-55px;top:-97px;width:245px;height:245px;border:1px solid rgba(90,164,188,.14);border-radius:50%;pointer-events:none}
+@keyframes slideReveal{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.slide-hero{background:linear-gradient(120deg,#f9fdff 0%,#eef8fb 59%,#f4f2fd 100%)}
+.slide-hero:before{width:600px;height:600px;right:-170px;top:-200px;border:2px solid rgba(89,157,191,.12)}
+.slide-hero:after{width:420px;height:420px;right:-80px;top:-120px;border:2px solid rgba(89,157,191,.12)}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}.eyebrow:before{content:"";width:24px;height:3px;background:#65b5b4;border-radius:3px}
+h1,h2,h3,p{margin-top:0}h1,h2{font-family:var(--display);letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(39px,4.7vw,75px);margin:0 0 18px}h2{font-size:clamp(31px,3vw,49px);margin:0 0 16px}h3{font-size:clamp(17px,1.45vw,23px);margin:0 0 9px}p{line-height:1.6;margin-bottom:14px}.intro{font-size:clamp(17px,1.45vw,21px);line-height:1.63;color:var(--muted);max-width:850px}.small{font-size:14px}.micro{font-size:12px}.muted{color:var(--muted)}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#4e7d9b;font-weight:800;margin:0 0 9px}.muted-strong{color:#497187;font-weight:750}
+strong{font-weight:800;color:#1e4256}ul,ol{padding-left:22px;margin:12px 0 0}li{padding-left:4px;margin-bottom:10px;line-height:1.5}.bullet-list li::marker{color:#55a5a7}.two-col{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(18px,3vw,44px);align-items:center}.two-col.equal{grid-template-columns:1fr 1fr}.two-col .minw{min-width:0}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.stack{display:grid;gap:14px}.full-height{min-height:100%;display:flex;flex-direction:column;justify-content:center}.grow{flex:1}.fit-between{min-height:100%;display:flex;flex-direction:column;justify-content:space-between}.slide-head{position:relative;z-index:1;margin-bottom:24px}.slide-head p{margin-bottom:0;max-width:1080px}.slide-tag{font-size:12px;font-weight:800;color:#7392a1;letter-spacing:.14em;text-transform:uppercase}
+.card{position:relative;z-index:1;background:#fff;border:1px solid #e2eaf0;border-radius:20px;padding:24px;box-shadow:0 9px 24px rgba(54,92,117,.055);min-width:0}.card.soft-blue{background:linear-gradient(145deg,#edf7fe,#f7fbfe);border-color:#d7eaf7}.card.soft-teal{background:linear-gradient(145deg,#edf9f4,#fafffd);border-color:#d5ecdf}.card.soft-amber{background:linear-gradient(145deg,#fff6e7,#fffcf5);border-color:#f3e7cb}.card.soft-purple{background:linear-gradient(145deg,#f4f0fc,#fdfbff);border-color:#e8def7}.card.soft-pink{background:linear-gradient(145deg,#fff0f5,#fffafd);border-color:#f3dce7}.card h3{color:#23445b}.card p:last-child{margin-bottom:0}.card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.icon-tile{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#247aa3;background:#e2f1f9;flex-shrink:0}.icon-tile.teal{color:#198a78;background:#e1f4ed}.icon-tile.amber{color:#b47c27;background:#fff0d4}.icon-tile.purple{color:#8a64ae;background:#f0e8f8}.icon-tile.pink{color:#b76084;background:#fee8ef}.icon-tile .ico{width:23px;height:23px}
+.big-num{font-family:var(--display);font-size:clamp(48px,6vw,86px);letter-spacing:-.055em;font-weight:800;line-height:1;color:#287fa4}.display-quote{border-left:4px solid #61b2aa;background:#ecf8f4;border-radius:0 12px 12px 0;padding:14px 18px;font-weight:750;color:#285d65;line-height:1.45;margin-top:18px}.pill{display:inline-flex;align-items:center;gap:7px;background:#e6f4f6;color:#397d8b;padding:8px 12px;border-radius:100px;font-size:12px;font-weight:800}.pills{display:flex;gap:9px;flex-wrap:wrap}.pill.amber{background:#fff0d5;color:#a4772c}.pill.purple{background:#f0e7fa;color:#8764ae}.pill.teal{background:#e4f6ee;color:#31896c}
+.number{font-size:11px;font-weight:900;letter-spacing:.12em;color:#448cad}.highlight-line{background:linear-gradient(transparent 55%,#d6f2df 55%,#d6f2df 87%,transparent 87%);display:inline}.blue-text{color:#297fa7}.teal-text{color:#248e84}.yellow-text{color:#bb8a2f}
+.hero-wrap{min-height:100%;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:24px}.hero-left{position:relative;z-index:1}.hero-left h1{max-width:760px}.hero-left h1 em{font-style:normal;color:#268a91}.hero-sub{font-size:clamp(19px,1.85vw,26px);font-weight:650;line-height:1.45;max-width:660px;color:#547185}.hero-line{width:100px;height:6px;border-radius:10px;background:linear-gradient(90deg,#2e9d9a,#acc8e6);margin:28px 0}.hero-art{max-width:610px;width:100%;margin:auto;filter:drop-shadow(0 18px 22px rgba(57,105,132,.08));animation:float 8s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}
+.figure-panel{background:radial-gradient(circle at 90% 10%,#f0eefd 0,transparent 37%),linear-gradient(135deg,#edf7fa,#f8fcfd);border:1px solid #dcecf1;border-radius:22px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:290px}.figure-panel svg{width:100%;max-height:360px}.figure-caption{text-align:center;color:#648194;font-size:12px;font-weight:700;margin-top:10px}
+.metric-row{display:flex;gap:13px;flex-wrap:wrap}.metric{border-radius:15px;padding:14px 18px;background:#e9f6f7;border:1px solid #d6ebef;min-width:130px}.metric strong{display:block;font-family:var(--display);font-size:36px;line-height:1.1;color:#2b8b92}.metric small{color:#577f8c;font-weight:750}
+.research-lanes{display:grid;grid-template-columns:1fr 1fr;gap:20px}.lane{padding:27px;border-radius:21px;border:1px solid #ddebf1;background:linear-gradient(140deg,#f2f9fe,#fff)}.lane.teal{background:linear-gradient(140deg,#effaf5,#fff)}.lane svg{height:110px;width:100%;margin-bottom:13px}.lane h3{font-family:var(--display);font-size:27px}.lane p{color:#597384;font-size:16px}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.impact-orbit{width:100%;max-width:530px;max-height:415px}.why-items{display:grid;gap:13px}.why-item{display:flex;align-items:center;gap:13px;padding:14px 18px;background:#f3f8fc;border:1px solid #e2ecf3;border-radius:14px;font-size:16px;font-weight:700}
+.collab-layout{display:grid;grid-template-columns:.91fr 1.09fr;gap:25px;align-items:center}.collab-art{background:linear-gradient(135deg,#edf8fa,#f9f9fe);border-radius:24px;border:1px solid #deebf0;padding:18px}.collab-art svg{width:100%;height:auto;max-height:380px}.footnote{font-size:13px;color:#6a8192}
+.team-hub{height:175px;width:100%;margin:2px auto 18px}.side-note{background:#f1f8fc;padding:15px 18px;border-radius:14px;border-left:4px solid #79b9cc;color:#42667d;font-size:15px;line-height:1.5}
+.step-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:25px}.flow-node{position:relative;border-radius:16px;padding:17px 15px 15px;background:#f1f8fb;border:1px solid #dbebf1;min-height:120px}.flow-node:nth-child(2),.flow-node:nth-child(6){background:#eef8f1;border-color:#dcefe3}.flow-node:nth-child(3),.flow-node:nth-child(7){background:#f5f1fc;border-color:#ebe1f5}.flow-node:nth-child(4){background:#fff6e8;border-color:#f6e6ce}.flow-index{font-size:11px;letter-spacing:.13em;font-weight:850;color:#398b9c;margin-bottom:8px}.flow-node h3{font-size:16px;margin-bottom:5px}.flow-node p{color:#5a7181;line-height:1.4;font-size:13px}.flow-node:not(:nth-child(4)):not(:nth-child(7)):after{content:"→";position:absolute;right:-15px;top:45%;font-weight:850;font-size:21px;color:#6db2b5;z-index:2}
+.principle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.principle-card{padding:20px;border-radius:19px;border:1px solid #dfeaf0;background:#fff}.principle-card .icon-tile{margin-bottom:14px}.principle-card h3{font-size:18px}.principle-card ul{font-size:14px;line-height:1.5;color:#526e7f}
+.citation-ring{max-width:420px;margin:0 auto;width:100%}.teaching-bridge{width:100%;height:auto;max-height:295px}
+.assessment-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.assessment-step{border:1px solid #dceaf1;background:linear-gradient(140deg,#f1f9fb,#fff);border-radius:16px;padding:17px}.assessment-step .icon-tile{margin-bottom:12px}.assessment-step h3{font-size:16px}
+.weekly{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.week-step{min-height:280px;display:flex;flex-direction:column;background:#f4faff;border:1px solid #dcebf2;border-radius:20px;padding:22px 18px 18px;position:relative}.week-step:nth-child(2){background:#f1fbf4;border-color:#def0e5}.week-step:nth-child(3){background:#fff8ef;border-color:#f3e7d3}.week-step:nth-child(4){background:#f6f2fc;border-color:#eae0f4}.week-art{height:107px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.week-art svg{width:100%;height:105px}.week-step h3{font-size:17px}.week-step p{color:#567184;font-size:14px;line-height:1.5}.week-tag{font-size:11px;font-weight:850;letter-spacing:.14em;color:#48859f;margin-bottom:9px}.week-step:not(:last-child):after{content:"→";position:absolute;right:-16px;top:32%;font-size:22px;color:#65a9b0;font-weight:800;z-index:2}
+.closing-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.closing-card{padding:28px;border-radius:21px;background:linear-gradient(135deg,#ecf8fa,#f8fdff);border:1px solid #d6eaf0}.closing-card:nth-child(2){background:linear-gradient(135deg,#edf8ef,#fff)}.closing-card h3{font-family:var(--display);font-size:29px}.closing-card .icon-tile{margin-bottom:18px}.closing-out{padding:22px;border-radius:18px;text-align:center;background:linear-gradient(95deg,#dff1f4,#e7f3e9,#f5effb);font-size:clamp(18px,2vw,26px);line-height:1.35;font-family:var(--display);font-weight:750;max-width:1000px;margin:25px auto 0}
+.bottom{height:65px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,65px);gap:16px}.section-name{font-size:12px;color:#6b8798;font-weight:800;letter-spacing:.06em}.progress-wrap{flex:1;max-width:530px;display:flex;align-items:center;gap:13px}.progressbar{flex:1;height:6px;background:#d8e7eb;border-radius:100px;overflow:hidden}.progressfill{height:100%;width:7.14%;background:linear-gradient(90deg,#57b6a6,#6ca4d0);border-radius:100px;transition:width .25s}.counter{min-width:48px;text-align:right;font-size:12px;font-weight:850;color:#52768d}.navbuttons{display:flex;gap:8px;align-items:center}.nav-btn{height:37px;min-width:41px;display:grid;place-items:center;background:rgba(255,255,255,.83);border:1px solid #d9e7ed;border-radius:11px;color:#587b8b}.nav-btn:hover{color:#227f90;background:white}.nav-btn:disabled{opacity:.4;cursor:not-allowed}.nav-btn .ico{width:19px;height:19px}
+.edit-message{position:absolute;top:76px;right:30px;z-index:8;background:#e3f6ee;border:1px solid #a8d8c4;border-radius:10px;padding:9px 14px;color:#277360;font-weight:800;font-size:12px;display:none}.editing .edit-message{display:block} .editing [data-editable]{outline:1px dashed rgba(39,135,118,.45);outline-offset:5px;border-radius:4px;cursor:text}
+.slide-counter-corner{position:absolute;bottom:23px;right:40px;color:#a4bdca;font-size:12px;letter-spacing:.1em;font-weight:850}
+.slide{overflow-x:hidden}
+.slide:nth-child(7) .figure-panel{min-height:112px!important;margin-top:11px!important;padding:8px!important}
+.slide:nth-child(7) .figure-panel svg{max-height:95px!important}
+@media(max-height:760px) and (min-width:921px){
+ .slide{padding:22px 41px}.slide-head{margin-bottom:16px}.eyebrow{margin-bottom:9px}
+ h2{font-size:36px;margin-bottom:10px}.intro{font-size:16px;line-height:1.48}
+ .card{padding:17px}.card h3{font-size:18px}.card ul{font-size:14px}.card p{font-size:14px}
+ .step-flow{margin-top:12px;gap:9px}.flow-node{min-height:106px;padding:12px}.flow-node h3{font-size:15px}.flow-node p{font-size:12px}
+ .weekly{margin:12px 0;gap:10px}.week-step{min-height:240px;padding:13px}.week-art{height:83px}.week-art svg{height:81px}.week-step h3{font-size:15px}.week-step p{font-size:12.5px}
+ .principle-card{padding:14px}.principle-card ul{font-size:13px}.principle-card .icon-tile{margin-bottom:8px}
+ .figure-panel{min-height:215px}.impact-orbit{max-height:325px}
+}
+@media(max-width:920px){.topbar{height:58px}.presentation{padding:0 10px}.slide{padding:26px}.two-col,.impact-grid,.collab-layout,.hero-wrap{grid-template-columns:1fr}.hero-art{max-width:340px}.hero-wrap{gap:8px}.hero-left h1{font-size:45px}.three-col,.principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly{grid-template-columns:repeat(2,minmax(0,1fr))}.week-step:not(:last-child):after{display:none}.step-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-node:after{display:none!important}.brand{letter-spacing:.08em}.toolbtn span{display:none}.top-actions{gap:5px}.toolbtn{padding:8px}.closing-layout{grid-template-columns:1fr}.section-name{display:none}}
+@media(max-width:560px){.app{min-height:420px}.topbar{padding:0 12px}.brand span:last-child{font-size:10px;max-width:130px;white-space:normal}.toolselect{max-width:92px}.slide{padding:22px 18px}.slide-head{margin-bottom:17px}h2{font-size:31px}h3{font-size:18px}h1{font-size:41px}.intro{font-size:16px}.research-lanes,.three-col,.principle-grid,.assessment-steps,.weekly{grid-template-columns:1fr}.two-col{gap:18px}.card{padding:18px}.impact-orbit{max-height:240px}.lane svg{height:85px}.weekly .week-step{min-height:200px}.bottom{height:52px;padding:0 13px}.progress-wrap{gap:7px}.brandmark{display:none}.slide-counter-corner{display:none}.hero-art{max-width:260px}.closing-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{html,body{background:#fff!important;overflow:visible!important}.app{height:auto;overflow:visible;display:block;min-height:0}.topbar,.bottom,.edit-message{display:none!important}.presentation{display:block;padding:0}.stage{display:block;height:auto;border:0;border-radius:0;box-shadow:none;overflow:visible;max-width:none}.slide,.slide.active{position:relative!important;inset:auto;display:block!important;min-height:180mm;max-height:none;overflow:visible;border:0;box-shadow:none;break-after:page;page-break-after:always;padding:16mm 17mm;animation:none!important}.slide:before,.slide:after{display:none!important}.slide:last-child{break-after:auto}.hero-art{max-width:350px}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:landscape;margin:0}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 2L12 18l-2-6-6-2 6-1.9z"/><path d="m19 17 .7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5.7 4.2 8.7 4.4 12 6v15c-3.3-1.6-6.3-1.8-9-.5zM21 5.5c-2.7-1.3-5.7-1.1-9 .5v15c3.3-1.6 6.3-1.8 9-.5z"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20v-13"/><path d="M2 20h22"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2c0-3 3-5 7-5s7 2 7 5v2"/><path d="M17 5a3 3 0 0 1 0 6M18 14c3 0 4 2 4 5v2"/></symbol>
+ <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 3h6M8 13h1M15 13h1M9 17h6M4 11H2M22 11h-2"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3M7 15h10"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M22 9v8"/></symbol>
+ <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 13c5 3 15 3 20 0M11 14h2"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="16" rx="3"/><path d="M2 9h20M15 13h7v5h-7a2.5 2.5 0 0 1 0-5z"/></symbol>
+ <symbol id="i-citation" viewBox="0 0 24 24"><path d="M4 11h7v9H3v-8c0-5 3-8 8-9M15 11h7v9h-8v-8c0-5 3-8 8-9"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9z"/><circle cx="8" cy="8" r="1"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM15 2v5h5M9 12h7M9 16h7"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6 6h1M17 6h1M6 17h1M14 14h3v3h-3zM21 14v4M17 21h4M14 20v1"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 17-1 4 4-1 13-13-3-3zM14 7l3 3"/></symbol>
+ <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 15h12v7H6zM17 12h1"/></symbol>
+ <symbol id="i-screen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 8V3l5 2M3 8A9 9 0 1 1 3 17"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.3.8-5.4 4.9 1.5 7.1L12 17.8l-6.4 3.6 1.5-7.1L1.7 9.4 9 8.6z"/></symbol>
+</svg>
+<div class="app" id="app">
+ <div class="edit-message">Edit mode is on · changes are saved in this browser</div>
+ <header class="topbar">
+  <div class="brand"><span class="brandmark"><svg class="ico"><use href="#i-spark"/></svg></span><span>Teaching &amp; Research · AI Era</span></div>
+  <div class="top-actions">
+   <select class="toolselect" id="fontChoice" aria-label="Presentation font"><option value="default">Elegant font</option><option value="times">Times New Roman</option><option value="book">Book Antiqua</option></select>
+   <button class="toolbtn" id="editToggle" type="button" aria-pressed="false" title="Edit presentation text"><svg class="ico"><use href="#i-edit"/></svg><span>Edit text</span></button>
+   <button class="toolbtn" id="resetBtn" type="button" title="Restore original text"><svg class="ico"><use href="#i-reset"/></svg><span>Reset</span></button>
+   <button class="toolbtn" id="printBtn" type="button" title="Print or save as PDF"><svg class="ico"><use href="#i-print"/></svg><span>Print</span></button>
+   <button class="toolbtn" id="fullscreenBtn" type="button" title="Fullscreen"><svg class="ico"><use href="#i-screen"/></svg><span>Fullscreen</span></button>
+  </div>
+ </header>
+ <main class="presentation"><div class="stage" id="stage">
+
+ <!-- 01 / COVER -->
+ <section class="slide slide-hero active" data-section="Opening">
+  <div class="hero-wrap">
+   <div class="hero-left">
+    <div class="eyebrow">Academic presentation</div>
+    <div data-editable><h1>Teaching and Research <em>in the AI Era</em></h1><div class="hero-sub">From Classroom Innovation to Research Excellence</div></div>
+    <div class="hero-line"></div>
+    <div class="pills"><span class="pill">Research strategy</span><span class="pill teal">Teaching philosophy</span><span class="pill purple">AI-enabled approaches</span></div>
+   </div>
+   <svg class="hero-art" viewBox="0 0 620 540" role="img" aria-label="Illustration connecting teaching, research and AI">
+    <defs><linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d3f1ed"/><stop offset="1" stop-color="#dfe8fb"/></linearGradient><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5db7ac"/><stop offset="1" stop-color="#668bbf"/></linearGradient></defs>
+    <circle cx="316" cy="260" r="227" fill="none" stroke="#cbdfe9" stroke-width="2" stroke-dasharray="6 13"/><circle cx="316" cy="260" r="167" fill="none" stroke="#c8dfea" stroke-width="2"/><circle cx="316" cy="260" r="108" fill="url(#hg)" stroke="#b8d8e4" stroke-width="3"/>
+    <path d="M188 184 136 112M439 197 517 134M192 354l-75 69M435 355l74 64" stroke="#89b9c3" stroke-width="3" stroke-dasharray="6 9"/>
+    <g transform="translate(249 197)"><rect x="0" y="0" width="134" height="126" rx="28" fill="url(#hb)"/><g stroke="white" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="37" width="86" height="63" rx="17"/><path d="M67 20v17M54 20h26M47 68h2M85 68h2M51 84h34"/></g></g>
+    <g transform="translate(61 58)"><rect width="161" height="107" rx="21" fill="#fff" stroke="#c5e1e4" stroke-width="2"/><circle cx="37" cy="41" r="18" fill="#e2f3f6"/><g stroke="#4ba5b0" stroke-width="3" fill="none"><path d="M25 40q12-7 24 0v16q-12-7-24 0zM37 40v16"/></g><path d="M71 33h69M71 48h51M23 77h115" stroke="#c4dce6" stroke-width="6" stroke-linecap="round"/></g>
+    <g transform="translate(429 76)"><rect width="155" height="108" rx="21" fill="#fff" stroke="#c5d9ef" stroke-width="2"/><circle cx="38" cy="37" r="17" fill="#e9e7fb"/><g stroke="#8a83c1" stroke-width="3" fill="none"><path d="M31 27h14M34 27v14l-8 13h24l-8-13V27M31 47h13"/></g><path d="M72 33h58M72 49h48M23 79h108" stroke="#d0d9ed" stroke-width="6" stroke-linecap="round"/></g>
+    <g transform="translate(30 394)"><rect width="184" height="103" rx="21" fill="#fff" stroke="#c8e0d6" stroke-width="2"/><circle cx="39" cy="42" r="18" fill="#e8f7ea"/><g stroke="#58a38c" stroke-width="3" fill="none"><path d="M29 37l7 7 14-16M28 53h23"/></g><path d="M75 34h82M75 50h63M25 78h126" stroke="#d1e6d6" stroke-width="6" stroke-linecap="round"/></g>
+    <g transform="translate(421 394)"><rect width="170" height="103" rx="21" fill="#fff" stroke="#e2dced" stroke-width="2"/><circle cx="38" cy="40" r="18" fill="#f6eafa"/><g stroke="#a584c7" stroke-width="3" fill="none"><path d="M30 30h17v20H30zM35 37h8M35 43h7"/></g><path d="M74 34h71M74 50h54M26 78h119" stroke="#e4d9ec" stroke-width="6" stroke-linecap="round"/></g>
+    <circle cx="315" cy="28" r="8" fill="#83b6d7"/><circle cx="591" cy="256" r="7" fill="#70c0b0"/><circle cx="311" cy="514" r="7" fill="#b8a0d8"/>
+   </svg>
+  </div>
+  <span class="slide-counter-corner">01 / 15</span>
+ </section>
+
+ <!-- 02 / RESEARCH QUALITY + QUANTITY -->
+ <section class="slide" data-section="Research strategy">
+  <div class="slide-head"><div class="eyebrow">Part 1 · Research strategy</div><h2 data-editable>Research Quality &amp; Quantity</h2><p class="intro" data-editable>The research strategy focuses on two main objectives: <strong>research quality and research productivity</strong>, supported by collaboration, AI tools, and increased research visibility.</p></div>
+  <div class="research-lanes">
+   <article class="lane"><svg viewBox="0 0 450 120" aria-hidden="true"><rect x="33" y="14" width="77" height="88" rx="13" fill="#d9ecf8"/><rect x="61" y="26" width="78" height="84" rx="13" fill="#a8d2e9"/><rect x="91" y="12" width="90" height="97" rx="13" fill="#fff" stroke="#84bbd5" stroke-width="3"/><path d="M108 43h56M108 55h45M108 67h51" stroke="#8bb4ca" stroke-width="5" stroke-linecap="round"/><path d="m139 12 10-9 12 9" stroke="#83bdd7" stroke-width="3" fill="none"/><path d="m227 76 19-19 19 19 39-40 30 18 45-42" stroke="#4c9baf" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m364 12h15v15" stroke="#4c9baf" fill="none" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="kicker">01 · Research quality</div><h3 data-editable>Publish high-quality research papers</h3>
+    <ul class="bullet-list" data-editable><li>Top Q1 journals indexed in Scopus.</li><li>Reputable publishers such as <strong>IEEE, ACM, Springer, and Elsevier</strong>.</li></ul>
+    <p class="muted small" data-editable style="margin-top:16px">The objective is to produce research with strong scientific contributions and international visibility.</p>
+   </article>
+   <article class="lane teal"><svg viewBox="0 0 450 120" aria-hidden="true"><rect x="56" y="78" width="60" height="28" rx="8" fill="#b3e6cd"/><rect x="132" y="54" width="60" height="52" rx="8" fill="#83d6b7"/><rect x="208" y="29" width="60" height="77" rx="8" fill="#4eaf9d"/><path d="m296 79 51-50 31 31 34-41" fill="none" stroke="#348e8b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M394 19h18v18" stroke="#348e8b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="kicker">02 · Research quantity</div><h3 data-editable>Increase research productivity</h3>
+    <p class="muted" data-editable>AI tools can accelerate different stages of research, from developing ideas and implementing methodologies to analyzing results and preparing manuscripts.</p>
+    <div class="display-quote" data-editable>The goal is to increase the number of publications without compromising research quality.</div>
+   </article>
+  </div>
+  <span class="slide-counter-corner">02 / 15</span>
+ </section>
+
+ <!-- 03 / IMPACT -->
+ <section class="slide" data-section="Research strategy">
+  <div class="slide-head"><div class="eyebrow">Research impact</div><h2 data-editable>Stanford/Elsevier Top 2% Scientists</h2><p class="intro" data-editable>An important long-term target is recognition among the <strong>World's Top 2% Scientists in the Stanford/Elsevier database</strong>.</p></div>
+  <div class="impact-grid">
+   <div><svg class="impact-orbit" viewBox="0 0 560 420" role="img" aria-label="Top 2 percent research impact visual with citation indicators">
+    <circle cx="255" cy="198" r="175" fill="#f0f8fb" stroke="#dbeaf0" stroke-width="3"/><circle cx="255" cy="198" r="139" fill="#e7f3f8" stroke="#b7dbe4" stroke-width="2" stroke-dasharray="5 10"/><circle cx="255" cy="198" r="109" fill="#fff" stroke="#a7d3db" stroke-width="3"/>
+    <text x="255" y="197" text-anchor="middle" font-family="Georgia" font-size="81" font-weight="bold" fill="#3085a8">2%</text><text x="255" y="229" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="17" fill="#55768b">TOP SCIENTISTS</text>
+    <g transform="translate(22 65)"><rect x="0" y="0" width="135" height="55" rx="14" fill="#fff" stroke="#cfe1eb"/><text x="67" y="23" text-anchor="middle" font-size="14" font-weight="bold" fill="#277f9d">Citations</text><path d="M22 35h90" stroke="#bcd8e4" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="translate(375 83)"><rect width="143" height="57" rx="14" fill="#fff" stroke="#cfe1eb"/><text x="71" y="23" text-anchor="middle" font-size="14" font-weight="bold" fill="#277f9d">h-index</text><path d="M22 35h95" stroke="#bcd8e4" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="translate(319 343)"><rect width="209" height="53" rx="14" fill="#fff" stroke="#cfe1eb"/><text x="104" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#277f9d">Research impact indicators</text><path d="M22 35h164" stroke="#bcd8e4" stroke-width="5" stroke-linecap="round"/></g>
+    <path d="M156 105l32 38M376 132l-28 23M365 345l-28-47" stroke="#a2c7d4" stroke-width="3" stroke-dasharray="4 8"/>
+   </svg></div>
+   <div class="stack">
+    <div class="card soft-blue" data-editable><p>This recognition is based on citation-related indicators, including total citations, h-index, and other measures of research impact.</p></div>
+    <div class="kicker" data-editable>Why is this important?</div>
+    <div class="why-items" data-editable>
+      <div class="why-item"><svg class="ico" style="color:#448db8"><use href="#i-eye"/></svg>Increase the university's international research visibility.</div>
+      <div class="why-item"><svg class="ico" style="color:#2b9a88"><use href="#i-star"/></svg>Strengthen its academic reputation.</div>
+      <div class="why-item"><svg class="ico" style="color:#9879c1"><use href="#i-chart"/></svg>Contribute to improving its position in international rankings, including QS.</div>
+    </div>
+   </div>
+  </div>
+  <span class="slide-counter-corner">03 / 15</span>
+ </section>
+
+ <!-- 04 / COLLABORATION -->
+ <section class="slide" data-section="Research productivity">
+  <div class="slide-head"><div class="eyebrow">Productivity · Strategy 1</div><h2 data-editable>Build Research Collaborations</h2><p class="intro" data-editable>Working independently can be challenging, particularly alongside teaching, academic advising, and administrative responsibilities.</p></div>
+  <div class="collab-layout">
+   <div class="stack"><div class="card soft-amber" data-editable>Publishing more than <strong>four Q1 papers per year</strong> may be difficult without effective collaboration.</div>
+    <div class="card"><h3 data-editable>Recommended approach</h3><ul class="bullet-list" data-editable><li>Collaborate with different research teams.</li><li>Participate in more than one active research group.</li><li>Contribute effectively to each research team.</li><li>Dedicate at least one day per week to research, where possible.</li></ul></div>
+    <div class="display-quote" data-editable>With effective collaboration and AI assistance, research productivity could potentially increase by <strong>2–3 times</strong>.</div>
+   </div>
+   <div class="collab-art"><svg viewBox="0 0 550 390" role="img" aria-label="Network diagram showing collaborating research teams">
+     <circle cx="276" cy="192" r="138" fill="none" stroke="#d8e5ee" stroke-width="2" stroke-dasharray="5 11"/>
+     <path d="M276 192 125 92M276 192l164-104M276 192 117 314M276 192l174 116" stroke="#9ebecb" stroke-width="5" stroke-linecap="round"/>
+     <g transform="translate(209 131)"><rect width="134" height="122" rx="32" fill="#e7f7f7" stroke="#a6d7dd" stroke-width="4"/><circle cx="67" cy="37" r="22" fill="#4fa4b0"/><path d="M25 94c5-36 80-36 84 0" fill="#4fa4b0"/><text x="67" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="#43788a">COLLABORATION</text></g>
+     <g transform="translate(37 30)"><rect width="170" height="103" rx="23" fill="#fff" stroke="#c8e4eb" stroke-width="3"/><circle cx="40" cy="41" r="17" fill="#9bd2de"/><path d="M19 78c1-27 41-27 43 0" fill="#9bd2de"/><text x="115" y="45" font-size="16" text-anchor="middle" font-weight="bold" fill="#517f90">Team 1</text><path d="M83 65h57" stroke="#d5e5eb" stroke-width="6" stroke-linecap="round"/></g>
+     <g transform="translate(345 30)"><rect width="171" height="103" rx="23" fill="#fff" stroke="#c9e4dc" stroke-width="3"/><circle cx="40" cy="41" r="17" fill="#8ccdb9"/><path d="M19 78c1-27 41-27 43 0" fill="#8ccdb9"/><text x="116" y="45" font-size="16" text-anchor="middle" font-weight="bold" fill="#517f90">Team 2</text><path d="M84 65h58" stroke="#d8e8e2" stroke-width="6" stroke-linecap="round"/></g>
+     <g transform="translate(24 270)"><rect width="174" height="104" rx="23" fill="#fff" stroke="#e7dcc4" stroke-width="3"/><circle cx="40" cy="41" r="17" fill="#e9c88c"/><path d="M19 78c1-27 41-27 43 0" fill="#e9c88c"/><text x="116" y="45" font-size="16" text-anchor="middle" font-weight="bold" fill="#517f90">Team 3</text><path d="M83 65h58" stroke="#e9e2d4" stroke-width="6" stroke-linecap="round"/></g>
+     <g transform="translate(355 270)"><rect width="174" height="104" rx="23" fill="#fff" stroke="#e1d3ed" stroke-width="3"/><circle cx="40" cy="41" r="17" fill="#c6addd"/><path d="M19 78c1-27 41-27 43 0" fill="#c6addd"/><text x="116" y="45" font-size="16" text-anchor="middle" font-weight="bold" fill="#517f90">Team 4</text><path d="M83 65h58" stroke="#e5dfec" stroke-width="6" stroke-linecap="round"/></g>
+    </svg></div>
+  </div>
+  <span class="slide-counter-corner">04 / 15</span>
+ </section>
+
+ <!-- 05 / PEOPLE -->
+ <section class="slide" data-section="Research productivity">
+  <div class="slide-head"><div class="eyebrow">Productivity · Strategy 2</div><h2 data-editable>Research Assistants &amp; Postdoctoral Researchers</h2><p class="intro" data-editable>Building a research team can help distribute research activities and accelerate progress.</p></div>
+  <div class="two-col">
+   <div class="card soft-blue"><ul class="bullet-list" data-editable style="font-size:17px"><li>Hire Research Assistants (RAs) or postdoctoral researchers.</li><li>Explore unpaid university affiliations for external postdoctoral researchers, subject to university policies and applicable regulations.</li><li>Establish a research target of <strong>two SCI-indexed publications per year</strong> under the relevant research supervision.</li></ul></div>
+   <div class="figure-panel" style="flex-direction:column"><svg class="team-hub" viewBox="0 0 530 245" role="img" aria-label="Research group illustration with research assistants and postdoctoral researchers">
+      <path d="M265 99v45M120 176l145-48 145 48" fill="none" stroke="#9ac4ce" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(193 13)"><rect width="144" height="116" rx="24" fill="#fff" stroke="#b7d8e4" stroke-width="3"/><circle cx="72" cy="37" r="22" fill="#83bccd"/><path d="M27 96c6-44 83-44 90 0" fill="#83bccd"/><text x="72" y="111" text-anchor="middle" fill="#346f8a" font-size="12" font-weight="bold">RESEARCH TEAM</text></g>
+      <g transform="translate(16 166)"><rect width="192" height="64" rx="19" fill="#e8f6fb" stroke="#c0deea" stroke-width="3"/><circle cx="42" cy="30" r="16" fill="#89bfdb"/><text x="126" y="27" text-anchor="middle" fill="#416f85" font-size="15" font-weight="bold">Research</text><text x="126" y="46" text-anchor="middle" fill="#416f85" font-size="15" font-weight="bold">assistants</text></g>
+      <g transform="translate(322 166)"><rect width="192" height="64" rx="19" fill="#ecf8f1" stroke="#c0e3d0" stroke-width="3"/><circle cx="42" cy="30" r="16" fill="#7ec8a4"/><text x="128" y="27" text-anchor="middle" fill="#416f85" font-size="15" font-weight="bold">Postdoctoral</text><text x="128" y="46" text-anchor="middle" fill="#416f85" font-size="15" font-weight="bold">researchers</text></g>
+    </svg><div class="figure-caption">Research team structure</div></div>
+  </div>
+  <span class="slide-counter-corner">05 / 15</span>
+ </section>
+
+ <!-- 06 / AI TOOLS -->
+ <section class="slide" data-section="Research productivity">
+  <div class="slide-head"><div class="eyebrow">Productivity · Strategy 3</div><h2 data-editable>AI Tools &amp; Vibe Coding</h2><p class="intro" data-editable>Researchers should develop skills in <strong>prompt engineering, vibe coding, and AI-assisted research tools</strong>.</p></div>
+  <div class="kicker">A practical AI-assisted research workflow</div>
+  <div class="step-flow">
+   <div class="flow-node"><div class="flow-index">STEP 01</div><h3 data-editable>Research idea</h3><p data-editable>Use AI to explore and develop research ideas.</p></div>
+   <div class="flow-node"><div class="flow-index">STEP 02</div><h3 data-editable>Methodology</h3><p data-editable>Design the research methodology.</p></div>
+   <div class="flow-node"><div class="flow-index">STEP 03</div><h3 data-editable>Coding</h3><p data-editable>Generate code using Claude or Codex.</p></div>
+   <div class="flow-node"><div class="flow-index">STEP 04</div><h3 data-editable>Experiments</h3><p data-editable>Run code in Google Colab using GPU resources.</p></div>
+   <div class="flow-node"><div class="flow-index">STEP 05</div><h3 data-editable>Evaluation</h3><p data-editable>Check and analyze the results.</p></div>
+   <div class="flow-node"><div class="flow-index">STEP 06</div><h3 data-editable>Improvement</h3><p data-editable>Modify the code or methodology.</p></div>
+   <div class="flow-node"><div class="flow-index">STEP 07</div><h3 data-editable>Retesting</h3><p data-editable>Run experiments again and compare results.</p></div>
+  </div>
+  <div class="card soft-teal" style="margin-top:19px;padding:16px 22px" data-editable>Google Colab provides access to GPU computing resources. A budget of approximately <strong>$50 per month</strong> may be considered, depending on the available plans and compute units.<div style="margin-top:7px">The objective is to use AI to reduce development time while maintaining scientific validation of the results.</div></div>
+  <span class="slide-counter-corner">06 / 15</span>
+ </section>
+
+ <!-- 07 / STRATEGY 4-6 -->
+ <section class="slide" data-section="Research productivity">
+  <div class="slide-head"><div class="eyebrow">Productivity · Strategies 4–6</div><h2 data-editable>Students, Industry &amp; Funding</h2></div>
+  <div class="three-col">
+   <div class="card soft-blue"><div class="icon-tile"><svg class="ico"><use href="#i-cap"/></svg></div><div class="kicker">Strategy 4</div><h3 data-editable>Involve Students in Research</h3><ul class="bullet-list small" data-editable><li>Involve undergraduate and postgraduate students in research activities.</li><li>Encourage students to participate in research projects.</li><li>Convert suitable student projects into research publications.</li></ul><div class="side-note" data-editable style="margin-top:13px">This approach connects teaching with research productivity.</div></div>
+   <div class="card soft-teal"><div class="icon-tile teal"><svg class="ico"><use href="#i-briefcase"/></svg></div><div class="kicker">Strategy 5</div><h3 data-editable>Strengthen Industry Collaboration</h3><ul class="bullet-list small" data-editable><li>Establish collaborations with industry partners.</li><li>Identify real-world problems that can be addressed through research.</li><li>Develop joint research projects with industry.</li></ul></div>
+   <div class="card soft-purple"><div class="icon-tile purple"><svg class="ico"><use href="#i-wallet"/></svg></div><div class="kicker">Strategy 6</div><h3 data-editable>Secure Research Funding</h3><ul class="bullet-list small" data-editable><li>Identify national and international research funding opportunities.</li><li>Apply for research grants.</li><li>Use research funding to support projects, researchers, and experimental resources.</li></ul></div>
+  </div>
+  <div class="figure-panel" style="min-height:145px;margin-top:21px;padding:13px"><svg viewBox="0 0 950 140" style="max-height:145px" role="img" aria-label="Illustration of students, industry and funding converging into research projects">
+   <path d="M153 56 365 73M797 56 585 73" stroke="#c1dbe4" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11"/>
+   <g transform="translate(40 20)"><rect width="223" height="75" rx="18" fill="#e1f0fa"/><circle cx="42" cy="38" r="21" fill="#89bed9"/><text x="143" y="43" text-anchor="middle" fill="#386e8b" font-size="17" font-weight="bold">Students</text></g>
+   <g transform="translate(363 14)"><rect width="224" height="87" rx="20" fill="#fff" stroke="#90c5ce" stroke-width="3"/><circle cx="47" cy="42" r="22" fill="#8fd7cb"/><text x="144" y="43" text-anchor="middle" fill="#356f7c" font-size="17" font-weight="bold">Research</text><text x="144" y="62" text-anchor="middle" fill="#356f7c" font-size="16">projects</text></g>
+   <g transform="translate(690 20)"><rect width="220" height="75" rx="18" fill="#eee7fb"/><circle cx="43" cy="38" r="21" fill="#b6a1de"/><text x="142" y="43" text-anchor="middle" fill="#745e98" font-size="17" font-weight="bold">Industry</text></g>
+   <path d="M475 104v23" stroke="#b9d0db" stroke-width="4" stroke-linecap="round"/><rect x="389" y="113" width="172" height="25" rx="12" fill="#ffefd5"/><text x="475" y="131" text-anchor="middle" font-size="15" font-weight="bold" fill="#a77d40">Funding support</text>
+  </svg></div>
+  <span class="slide-counter-corner">07 / 15</span>
+ </section>
+
+ <!-- 08 / CITATIONS 1 -->
+ <section class="slide" data-section="Research citations">
+  <div class="slide-head"><div class="eyebrow">Research visibility</div><h2 data-editable>Strategies to Increase Research Citations</h2><p class="intro" data-editable>Increasing the visibility and accessibility of published research can create more opportunities for citations.</p></div>
+  <div class="two-col equal">
+   <div class="stack">
+    <div class="card soft-blue"><div class="card-top"><span class="icon-tile"><svg class="ico"><use href="#i-star"/></svg></span><h3 data-editable style="margin:0">A. High-Impact Q1 Journals</h3></div><p data-editable>Target reputable Q1 journals with high impact factors and strong readership.</p></div>
+    <div class="card soft-teal"><div class="card-top"><span class="icon-tile teal"><svg class="ico"><use href="#i-eye"/></svg></span><h3 data-editable style="margin:0">B. Open-Access Publishing</h3></div><p data-editable>Open-access publications can make research more accessible to researchers worldwide.</p></div>
+    <div class="card soft-purple"><div class="card-top"><span class="icon-tile purple"><svg class="ico"><use href="#i-citation"/></svg></span><h3 data-editable style="margin:0">C. Citation Visibility</h3></div><p data-editable>Consider established journals with broad readership, such as <em>Scientific Reports</em>, when the research matches the journal's scope.</p></div>
+   </div>
+   <div class="figure-panel"><svg class="citation-ring" viewBox="0 0 460 390" role="img" aria-label="Citation visibility diagram showing publishing, discoverability and research citations">
+    <circle cx="230" cy="193" r="149" fill="none" stroke="#c9e2e9" stroke-width="19"/><path d="M230 44a149 149 0 0 1 141 102" stroke="#74b6d2" stroke-width="19" fill="none"/><path d="M371 146a149 149 0 0 1-88 185" stroke="#72c4ae" stroke-width="19" fill="none"/><path d="M283 331a149 149 0 0 1-200-79" stroke="#b4a0db" stroke-width="19" fill="none"/><circle cx="230" cy="193" r="97" fill="#fff"/>
+    <text x="230" y="176" text-anchor="middle" font-family="Georgia" font-size="31" font-weight="bold" fill="#307a9c">Research</text><text x="230" y="212" text-anchor="middle" font-family="Georgia" font-size="31" font-weight="bold" fill="#307a9c">Citations</text><text x="230" y="239" text-anchor="middle" font-size="14" fill="#648192">Visibility · Access</text>
+    <g font-size="13" font-weight="bold"><rect x="142" y="7" width="176" height="32" rx="14" fill="#fff" stroke="#d4e6ed"/><text x="230" y="28" text-anchor="middle" fill="#3d8097">High-impact journals</text><rect x="292" y="343" width="134" height="32" rx="14" fill="#fff" stroke="#d4e6ed"/><text x="359" y="364" text-anchor="middle" fill="#3d8097">Open access</text><rect x="11" y="284" width="151" height="32" rx="14" fill="#fff" stroke="#d4e6ed"/><text x="86" y="305" text-anchor="middle" fill="#3d8097">Discoverability</text></g>
+   </svg></div>
+  </div>
+  <span class="slide-counter-corner">08 / 15</span>
+ </section>
+
+ <!-- 09 / CITATIONS 2 -->
+ <section class="slide" data-section="Research citations">
+  <div class="slide-head"><div class="eyebrow">Research visibility</div><h2 data-editable>Trending Topics &amp; Discoverability</h2></div>
+  <div class="two-col">
+   <div class="stack">
+    <div class="card soft-amber"><div class="card-top"><span class="icon-tile amber"><svg class="ico"><use href="#i-chart"/></svg></span><h3 data-editable style="margin:0">D. Focus on Trending Research Domains</h3></div><p data-editable>Identify emerging research areas and relevant keywords with growing scientific interest.</p></div>
+    <div class="card soft-blue"><div class="card-top"><span class="icon-tile"><svg class="ico"><use href="#i-tag"/></svg></span><h3 data-editable style="margin:0">E. Improve Titles, Abstracts &amp; Keywords</h3></div><ul class="bullet-list" data-editable><li>Use clear, specific, and attractive research titles.</li><li>Include relevant trending keywords that accurately reflect the research.</li><li>Clearly highlight the research problem and contribution in the abstract.</li><li>Improve discoverability through academic search engines.</li></ul></div>
+   </div>
+   <div class="figure-panel" style="flex-direction:column;gap:10px"><svg viewBox="0 0 430 327" role="img" aria-label="Illustrated academic paper with highlighted title abstract and keywords">
+    <rect x="57" y="15" width="316" height="291" rx="22" fill="#fff" stroke="#b9dbe7" stroke-width="3"/><rect x="78" y="41" width="99" height="14" rx="7" fill="#b6dbe6"/>
+    <rect x="79" y="72" width="264" height="52" rx="10" fill="#e3f1f8"/><text x="96" y="92" font-size="15" fill="#3d819e" font-weight="bold">Research Title</text><path d="M96 106h198" stroke="#8abbd4" stroke-width="6" stroke-linecap="round"/>
+    <rect x="79" y="142" width="264" height="79" rx="10" fill="#e9f7ef"/><text x="96" y="162" font-size="15" fill="#398d71" font-weight="bold">Abstract</text><path d="M96 178h228M96 192h214M96 205h174" stroke="#a9d6ba" stroke-width="6" stroke-linecap="round"/>
+    <rect x="79" y="237" width="264" height="45" rx="10" fill="#fff4e1"/><text x="96" y="256" font-size="14" font-weight="bold" fill="#ac803f">Keywords</text><rect x="96" y="264" width="61" height="9" rx="4" fill="#e2c48a"/><rect x="168" y="264" width="70" height="9" rx="4" fill="#e2c48a"/><rect x="249" y="264" width="51" height="9" rx="4" fill="#e2c48a"/>
+    <circle cx="354" cy="69" r="27" fill="#fff" stroke="#8eabc5" stroke-width="3"/><path d="m370 87 20 18" stroke="#8eabc5" stroke-width="7" stroke-linecap="round"/><circle cx="352" cy="68" r="11" fill="none" stroke="#7a9fbd" stroke-width="3"/>
+   </svg><div class="figure-caption">Title + Abstract + Keywords → discoverability</div></div>
+  </div>
+  <span class="slide-counter-corner">09 / 15</span>
+ </section>
+
+ <!-- 10 / TEACHING OVERVIEW -->
+ <section class="slide" data-section="Teaching philosophy">
+  <div class="slide-head"><div class="eyebrow">Part 2 · Teaching philosophy</div><h2 data-editable>From Syllabus to Practical Learning</h2><p class="intro" data-editable>The teaching philosophy focuses on <strong>syllabus coverage, practical learning, real-world applications, self-study, and the integration of AI tools into teaching and assessment</strong>.</p></div>
+  <div class="two-col equal">
+   <div class="stack">
+    <div class="card soft-blue"><div class="card-top"><span class="icon-tile"><svg class="ico"><use href="#i-book"/></svg></span><h3 data-editable style="margin:0">1. Follow the CAA-Approved Syllabus</h3></div><ul class="bullet-list" data-editable><li>Follow the CAA-approved syllabus.</li><li>Cover all required topics.</li><li>Ensure teaching activities align with the syllabus.</li></ul></div>
+    <div class="card soft-teal"><div class="card-top"><span class="icon-tile teal"><svg class="ico"><use href="#i-flask"/></svg></span><h3 data-editable style="margin:0">2. Reduce Theory &amp; Increase Practical Learning</h3></div><ul class="bullet-list" data-editable><li>Reduce unnecessary theoretical explanations.</li><li>Increase practical demonstrations and hands-on activities.</li><li>Connect theoretical concepts with practical applications.</li></ul></div>
+   </div>
+   <div class="figure-panel" style="flex-direction:column"><svg class="teaching-bridge" viewBox="0 0 510 335" role="img" aria-label="Learning diagram connecting syllabus to practical experiences">
+    <path d="M100 160h310" stroke="#a0cbd8" stroke-width="10" stroke-linecap="round"/><path d="m391 145 21 15-21 15" fill="none" stroke="#a0cbd8" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(16 76)"><rect width="160" height="165" rx="23" fill="#fff" stroke="#badce8" stroke-width="3"/><path d="M36 35h86v96H36z" fill="#e3f1f7" stroke="#87bcd0" stroke-width="3"/><path d="M51 58h57M51 77h57M51 96h44" stroke="#9fcadd" stroke-width="7" stroke-linecap="round"/><text x="80" y="154" text-anchor="middle" font-size="16" font-weight="bold" fill="#367e9f">Syllabus</text></g>
+    <g transform="translate(334 76)"><rect width="160" height="165" rx="23" fill="#fff" stroke="#badecf" stroke-width="3"/><rect x="37" y="36" width="86" height="65" rx="10" fill="#daf1e3" stroke="#83c4a5" stroke-width="3"/><path d="m56 61 16 14 29-32" fill="none" stroke="#57a988" stroke-width="6" stroke-linecap="round"/><path d="M62 119h38" stroke="#8fcdb0" stroke-width="7" stroke-linecap="round"/><text x="80" y="154" text-anchor="middle" font-size="16" font-weight="bold" fill="#347f72">Practice</text></g>
+    <rect x="164" y="269" width="186" height="40" rx="20" fill="#e5f5eb"/><text x="257" y="295" text-anchor="middle" font-family="Georgia" font-size="21" font-weight="bold" fill="#358a78">Less theory · More practice</text>
+   </svg></div>
+  </div>
+  <span class="slide-counter-corner">10 / 15</span>
+ </section>
+
+ <!-- 11 / TEACHING REAL WORLD -->
+ <section class="slide" data-section="Teaching philosophy">
+  <div class="slide-head"><div class="eyebrow">Practical &amp; future-ready</div><h2 data-editable>Real-Life Projects, Trends &amp; Self-Learning</h2></div>
+  <div class="principle-grid">
+   <div class="principle-card"><div class="icon-tile teal"><svg class="ico"><use href="#i-briefcase"/></svg></div><div class="kicker">03 · Real-life projects</div><h3 data-editable>Connect Learning with Real-Life Projects</h3><ul class="bullet-list" data-editable><li>Link course topics to real-world problems.</li><li>Use practical projects to demonstrate how concepts are applied.</li><li>Encourage students to apply classroom knowledge to real-life situations.</li></ul></div>
+   <div class="principle-card"><div class="icon-tile purple"><svg class="ico"><use href="#i-chart"/></svg></div><div class="kicker">04 · Current trends</div><h3 data-editable>Align Assessments with Current Trends</h3><ul class="bullet-list" data-editable><li>Design assessments and projects based on the approved syllabus.</li><li>Connect assignments and projects with emerging technologies and current trends in the domain.</li></ul></div>
+   <div class="principle-card"><div class="icon-tile amber"><svg class="ico"><use href="#i-cap"/></svg></div><div class="kicker">05 · Independent learning</div><h3 data-editable>Encourage Independent Learning</h3><ul class="bullet-list" data-editable><li>Encourage students to learn new topics through self-study.</li><li>Recommend relevant courses on <strong>Udemy or Coursera</strong>.</li><li>Motivate students to explore technologies beyond the classroom.</li></ul></div>
+  </div>
+  <div class="figure-panel" style="margin-top:19px;min-height:154px;padding:12px"><svg viewBox="0 0 960 152" role="img" aria-label="Three connected learning activities: projects, trends and self learning" style="max-height:145px">
+    <g><circle cx="167" cy="75" r="51" fill="#dff2ed"/><path d="M137 77h60M143 60h48M143 94h48" stroke="#6ab49e" stroke-width="8" stroke-linecap="round"/><text x="167" y="144" font-size="16" font-weight="bold" text-anchor="middle" fill="#538879">Real-world projects</text></g>
+    <path d="M252 75h101" stroke="#a4c9d5" stroke-width="5" stroke-dasharray="5 11"/><path d="m341 67 12 8-12 8" fill="none" stroke="#a4c9d5" stroke-width="5"/>
+    <g><circle cx="480" cy="75" r="51" fill="#eee7fa"/><path d="m447 93 18-17 14 10 33-34" fill="none" stroke="#ad91d1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="480" y="144" font-size="16" font-weight="bold" text-anchor="middle" fill="#8b74b1">Current trends</text></g>
+    <path d="M565 75h101" stroke="#a4c9d5" stroke-width="5" stroke-dasharray="5 11"/><path d="m654 67 12 8-12 8" fill="none" stroke="#a4c9d5" stroke-width="5"/>
+    <g><circle cx="792" cy="75" r="51" fill="#fff0d8"/><path d="m765 58 27-14 27 14-27 14zM775 70v24q17 12 34 0V70" fill="none" stroke="#c79b59" stroke-width="6" stroke-linejoin="round"/><text x="792" y="144" font-size="16" font-weight="bold" text-anchor="middle" fill="#af8551">Self-learning</text></g>
+   </svg></div>
+  <span class="slide-counter-corner">11 / 15</span>
+ </section>
+
+ <!-- 12 / RESEARCH & CITATION SKILLS -->
+ <section class="slide" data-section="Teaching philosophy">
+  <div class="slide-head"><div class="eyebrow">Assignments &amp; evidence</div><h2 data-editable>Research &amp; Citation Skills Through Assignments</h2><p class="intro" data-editable>For assignments, students are expected to:</p></div>
+  <div class="two-col equal">
+   <div class="card"><ol data-editable style="font-size:17px"><li>Research and find answers independently.</li><li>Learn how to identify reliable references.</li><li>Use proper citations.</li><li>Provide references supporting their answers.</li><li>Use AI tools when needed.</li><li>Explain their answers and demonstrate understanding.</li></ol></div>
+   <div class="stack"><div class="figure-panel"><svg viewBox="0 0 470 264" role="img" aria-label="Research assignment workflow diagram with references, AI tools and student explanations">
+       <path d="M236 118 94 49M236 118l142-69M236 118 97 222M236 118l142 101" stroke="#b5d2dc" stroke-width="5" stroke-dasharray="5 9"/>
+       <circle cx="236" cy="118" r="59" fill="#e3f3f7" stroke="#a7d7dd" stroke-width="3"/><text x="236" y="115" text-anchor="middle" font-size="18" font-weight="bold" fill="#377c99">Student</text><text x="236" y="137" text-anchor="middle" font-size="14" fill="#5c8093">assignment</text>
+       <g font-size="15" font-weight="bold"><rect x="14" y="13" width="139" height="56" rx="14" fill="#fff" stroke="#d0e3ea" stroke-width="3"/><text x="84" y="46" text-anchor="middle" fill="#477b90">Research</text><rect x="318" y="13" width="138" height="56" rx="14" fill="#fff" stroke="#cee6d8" stroke-width="3"/><text x="387" y="46" text-anchor="middle" fill="#437d72">References</text><rect x="11" y="191" width="153" height="56" rx="14" fill="#fff" stroke="#eedec5" stroke-width="3"/><text x="88" y="224" text-anchor="middle" fill="#a2824c">AI tools</text><rect x="301" y="191" width="157" height="56" rx="14" fill="#fff" stroke="#e3d9ef" stroke-width="3"/><text x="380" y="224" text-anchor="middle" fill="#8d70af">Explanation</text></g>
+      </svg></div>
+      <div class="display-quote" data-editable style="margin:0">AI assistance is allowed, but students must understand their answers, provide references, and explain their work.</div>
+    </div>
+  </div>
+  <span class="slide-counter-corner">12 / 15</span>
+ </section>
+
+ <!-- 13 / TEACHING WORKFLOW A -->
+ <section class="slide" data-section="Teaching philosophy">
+  <div class="slide-head"><div class="eyebrow">AI-assisted &amp; interactive teaching</div><h2 data-editable>A Structured Weekly Teaching Approach</h2></div>
+  <div class="weekly">
+   <div class="week-step"><div class="week-tag">STEP 1</div><div class="week-art"><svg viewBox="0 0 190 110" aria-hidden="true"><rect x="25" y="13" width="140" height="84" rx="16" fill="#fff" stroke="#9ecbdd" stroke-width="3"/><rect x="38" y="25" width="114" height="56" rx="7" fill="#d7edf6"/><circle cx="95" cy="53" r="20" fill="#84bfd4"/><path d="m88 42 21 11-21 11z" fill="#fff"/><path d="M69 90h52" stroke="#9cbfcd" stroke-width="5" stroke-linecap="round"/></svg></div><h3 data-editable>AI-Generated Video</h3><p data-editable>Use AI tools such as Gemini to generate an introductory video at the beginning of the lesson.</p></div>
+   <div class="week-step"><div class="week-tag">STEP 2</div><div class="week-art"><svg viewBox="0 0 190 110" aria-hidden="true"><path d="M95 52 47 24M95 52 146 24M95 52l-48 42M95 52l51 42" stroke="#91c9aa" stroke-width="4"/><rect x="65" y="29" width="60" height="45" rx="13" fill="#7bc5ab"/><rect x="8" y="7" width="73" height="26" rx="12" fill="#d6f0e0"/><rect x="116" y="7" width="67" height="26" rx="12" fill="#d6f0e0"/><rect x="8" y="83" width="73" height="25" rx="12" fill="#d6f0e0"/><rect x="116" y="83" width="67" height="25" rx="12" fill="#d6f0e0"/><path d="M81 50h28M81 58h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><h3 data-editable>Mind Map</h3><p data-editable>Show students a mind map to provide an overall view of the topics covered during the week.</p></div>
+   <div class="week-step"><div class="week-tag">STEP 3</div><div class="week-art"><svg viewBox="0 0 190 110" aria-hidden="true"><rect x="29" y="13" width="132" height="87" rx="15" fill="#fff" stroke="#e6cda9" stroke-width="3"/><path d="M47 77V38M47 77h93" stroke="#d6b57b" stroke-width="4" stroke-linecap="round"/><path d="m56 68 23-18 22 10 29-33" stroke="#d5a75f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="27" r="6" fill="#d5a75f"/></svg></div><h3 data-editable>In-Depth Explanation</h3><p data-editable>Explain each topic in depth using illustrative figures.</p></div>
+   <div class="week-step"><div class="week-tag">STEP 4</div><div class="week-art"><svg viewBox="0 0 190 110" aria-hidden="true"><rect x="53" y="4" width="84" height="100" rx="14" fill="#fff" stroke="#c8b3e6" stroke-width="3"/><rect x="64" y="16" width="62" height="62" rx="6" fill="#f3edfd"/><g fill="#9678c5"><path d="M71 23h18v18H71zm26 0h18v18H97zM71 49h18v18H71z"/><rect x="101" y="52" width="6" height="6"/><rect x="112" y="60" width="6" height="6"/><rect x="103" y="65" width="5" height="5"/></g><g fill="#f3edfd"><rect x="76" y="28" width="8" height="8"/><rect x="102" y="28" width="8" height="8"/><rect x="76" y="54" width="8" height="8"/></g><path d="M82 89h26" stroke="#c8b3e6" stroke-width="5" stroke-linecap="round"/></svg></div><h3 data-editable>QR-Based Assessment</h3><p data-editable>At the end of the lesson, provide a QR code for students to complete multiple-choice questions (MCQs).</p></div>
+  </div>
+  <span class="slide-counter-corner">13 / 15</span>
+ </section>
+
+ <!-- 14 / TWO STRANDS -->
+ <section class="slide" data-section="Key messages">
+  <div class="slide-head"><div class="eyebrow">Key messages</div><h2 data-editable>Research Excellence &amp; Classroom Innovation</h2></div>
+  <div class="closing-layout">
+   <div class="closing-card"><div class="icon-tile"><svg class="ico"><use href="#i-flask"/></svg></div><h3 data-editable>Research</h3><p data-editable>Improve quality, increase productivity, strengthen collaboration, use AI tools, secure funding, and increase research impact.</p><div class="pills"><span class="pill">Quality</span><span class="pill">Productivity</span><span class="pill">Impact</span></div></div>
+   <div class="closing-card"><div class="icon-tile teal"><svg class="ico"><use href="#i-book"/></svg></div><h3 data-editable>Teaching</h3><p data-editable>Cover the syllabus, increase practical learning, connect topics with real-world projects, encourage self-study, and use AI tools to support learning and assessment.</p><div class="pills"><span class="pill teal">Syllabus</span><span class="pill teal">Practice</span><span class="pill teal">AI tools</span></div></div>
+  </div>
+  <div class="closing-out" data-editable>The overall objective is to enhance teaching effectiveness and research excellence through the effective use of AI.</div>
+  <span class="slide-counter-corner">14 / 15</span>
+ </section>
+
+ <!-- 15 / FINAL -->
+ <section class="slide slide-hero" data-section="Closing">
+  <div class="hero-wrap">
+   <div class="hero-left"><div class="eyebrow">Closing message</div><div data-editable><h1 style="font-size:clamp(45px,4.7vw,72px)">Teaching &amp; Research<br><em>in the AI Era</em></h1><div class="hero-sub">From Classroom Innovation to Research Excellence</div></div><div class="hero-line"></div><div class="pills"><span class="pill">Research quality</span><span class="pill teal">Practical teaching</span><span class="pill purple">AI innovation</span></div></div>
+   <svg class="hero-art" viewBox="0 0 500 470" aria-hidden="true"><circle cx="249" cy="218" r="190" fill="#e5f3f8"/><circle cx="249" cy="218" r="132" fill="#f0f8fa" stroke="#9ed0d4" stroke-width="2" stroke-dasharray="5 11"/><circle cx="249" cy="218" r="83" fill="#fff" stroke="#a6d7dc" stroke-width="4"/><path d="m218 216 23 23 46-48" fill="none" stroke="#58aaa6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke-width="3"><rect x="16" y="94" width="154" height="68" rx="18" stroke="#b8d9e8"/><rect x="329" y="94" width="154" height="68" rx="18" stroke="#c4dbca"/><rect x="16" y="301" width="154" height="68" rx="18" stroke="#d6cfeb"/><rect x="329" y="301" width="154" height="68" rx="18" stroke="#ebddc4"/></g><g font-size="17" font-weight="bold" fill="#4d7989" text-anchor="middle"><text x="93" y="134">Research</text><text x="406" y="134">Teaching</text><text x="93" y="340">Collaboration</text><text x="406" y="340">AI Tools</text></g><path d="M171 127 199 173M329 127l-29 44M171 335l31-62M329 335l-33-61" stroke="#9bc6d1" stroke-width="4" stroke-dasharray="5 10"/></svg>
+  </div>
+  <span class="slide-counter-corner">15 / 15</span>
+ </section>
+
+ </div></main>
+ <footer class="bottom"><div class="section-name" id="sectionName">Opening</div><div class="progress-wrap"><div class="progressbar"><div class="progressfill" id="progressFill"></div></div><div class="counter" id="counter">01 / 15</div></div><div class="navbuttons"><button id="prevBtn" type="button" class="nav-btn" aria-label="Previous slide"><svg class="ico"><use href="#i-prev"/></svg></button><button id="nextBtn" type="button" class="nav-btn" aria-label="Next slide"><svg class="ico"><use href="#i-next"/></svg></button></div></footer>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const slides=[...document.querySelectorAll('.slide')];
+ const app=document.getElementById('app'), stage=document.getElementById('stage');
+ const prev=document.getElementById('prevBtn'), next=document.getElementById('nextBtn'), counter=document.getElementById('counter'), progress=document.getElementById('progressFill'), section=document.getElementById('sectionName'), edit=document.getElementById('editToggle'), reset=document.getElementById('resetBtn'), font=document.getElementById('fontChoice');
+ let current=0, editing=false;
+ const baseKey='ai-era-research-teaching-v2';
+ const safeStore={getItem(k){try{return window.localStorage.getItem(k)}catch(e){return null}},setItem(k,v){try{window.localStorage.setItem(k,v)}catch(e){}},removeItem(k){try{window.localStorage.removeItem(k)}catch(e){}}};
+ const editable=[...document.querySelectorAll('[data-editable]')];
+ const initial=editable.map(el=>el.innerHTML);
+ editable.forEach((el,i)=>{const saved=safeStore.getItem(baseKey+':t:'+i);if(saved!==null)el.innerHTML=saved;el.addEventListener('input',()=>{if(editing)safeStore.setItem(baseKey+':t:'+i,el.innerHTML)});});
+ function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true');if(i===current)s.scrollTop=0});const id=String(current+1).padStart(2,'0');counter.textContent=id+' / '+slides.length;progress.style.width=100*(current+1)/slides.length+'%';section.textContent=slides[current].dataset.section||'';prev.disabled=current===0;next.disabled=current===slides.length-1;history.replaceState(null,'','#slide-'+(current+1));}
+ function setEdit(v){editing=v;app.classList.toggle('editing',v);edit.setAttribute('aria-pressed',String(v));editable.forEach(el=>{el.contentEditable=v?'true':'false';el.spellcheck=v});}
+ prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
+ edit.addEventListener('click',()=>setEdit(!editing));
+ reset.addEventListener('click',()=>{if(!confirm('Restore all original presentation text?'))return;editable.forEach((el,i)=>{el.innerHTML=initial[i];safeStore.removeItem(baseKey+':t:'+i)});});
+ document.getElementById('printBtn').addEventListener('click',()=>window.print());
+ document.getElementById('fullscreenBtn').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen?.();}else{document.documentElement.requestFullscreen?.();}});
+ font.value=safeStore.getItem(baseKey+':font')||'default';
+ function setFont(v){document.documentElement.style.setProperty('--display',v==='times'?"'Times New Roman',Times,serif":v==='book'?"'Book Antiqua',Palatino,Georgia,serif":"Georgia,'Book Antiqua',Cambria,serif");document.documentElement.style.setProperty('--body',v==='times'?"'Times New Roman',Times,serif":v==='book'?"'Book Antiqua',Palatino,Georgia,serif":"'Aptos','Segoe UI',Arial,sans-serif");}
+ setFont(font.value);font.addEventListener('change',e=>{setFont(e.target.value);safeStore.setItem(baseKey+':font',e.target.value)});
+ document.addEventListener('keydown',e=>{const focus=document.activeElement;if(focus&&(focus.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(focus.tagName)))return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home'){e.preventDefault();show(0)}if(e.key==='End'){e.preventDefault();show(slides.length-1)}if(e.key===' '){e.preventDefault();show(current+1)}if(e.key==='Escape'&&editing){setEdit(false)}});
+ let touchStart=null;stage.addEventListener('touchstart',e=>{touchStart=e.touches[0]?.clientX??null},{passive:true});stage.addEventListener('touchend',e=>{if(editing||touchStart===null)return;const dx=(e.changedTouches[0]?.clientX??touchStart)-touchStart;if(Math.abs(dx)>90)show(current+(dx<0?1:-1));touchStart=null},{passive:true});
+ const match=location.hash.match(/slide-(\d+)/);show(match?parseInt(match[1],10)-1:0);
+})();
+</script>
+</body></html>
